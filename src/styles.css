@@ -1,0 +1,282 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Rozha One';
+  src: url('./fonts/rozha-latin.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2010-2026, U+20B9;
+}
+@font-face {
+  font-family: 'Rozha One';
+  src: url('./fonts/rozha-deva.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('./fonts/anek-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* Fallbacks sized to match, so text does not jump when the fonts arrive. */
+@font-face {
+  font-family: 'Anek Fallback';
+  src: local('Arial');
+  size-adjust: 94%;
+  ascent-override: 96%;
+  descent-override: 34%;
+}
+@font-face {
+  font-family: 'Rozha Fallback';
+  src: local('Georgia');
+  size-adjust: 98%;
+  ascent-override: 98%;
+  descent-override: 42%;
+}
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-turmeric: #f5b301;
+  --color-kokum: #3b0f2b;
+  --color-kokum-soft: #64405a;
+  --color-kokum-deep: #2a081e;
+  --color-steel: #e9eceb;
+  --color-steel-light: #f6f8f7;
+  --color-steel-line: #b9c1c0;
+  --color-chilli: #c4261d;
+  --color-chilli-dark: #a31b14;
+  --color-leaf: #1f4d36;
+  --color-petal: #dcc6d3;
+  --font-display: 'Rozha One', 'Rozha Fallback', serif;
+  --font-sans: 'Anek Latin', 'Anek Fallback', sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-steel);
+    color: var(--color-kokum);
+    font-size: 106.25%;
+    scroll-padding-top: 5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* A two-tone ring stays visible on every background colour. */
+  :focus-visible {
+    outline: 3px solid var(--color-kokum);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-white);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-turmeric);
+    box-shadow: 0 0 0 2px var(--color-kokum);
+  }
+  h1:focus,
+  h2:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  /* The browser skips these until they are near the screen, which keeps the first paint quick. */
+  .below-fold {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 50rem;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.35rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 0.18s, color 0.18s, transform 0.18s var(--ease-out);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-order {
+    background: var(--color-chilli);
+    color: var(--color-white);
+  }
+  .btn-order:hover {
+    background: var(--color-chilli-dark);
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .btn-line:hover {
+    background: var(--color-kokum);
+    color: var(--color-white);
+  }
+  .on-dark .btn-line:hover {
+    background: var(--color-turmeric);
+    color: var(--color-kokum);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .link:hover {
+    text-decoration-thickness: 3px;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.85rem;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-kokum-soft);
+    border-radius: 0;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-chilli);
+    box-shadow: inset 0 -3px 0 var(--color-chilli);
+  }
+  /* Radio and checkbox tiles. */
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-steel-line);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .choice:hover {
+    border-color: var(--color-kokum);
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choice:has(:checked) {
+    background: var(--color-turmeric);
+    border-color: var(--color-kokum);
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-kokum);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- sheets and drawers ---------- */
+dialog {
+  color: inherit;
+  max-width: none;
+  overscroll-behavior: contain;
+  max-height: none;
+}
+dialog::backdrop {
+  background: rgb(42 8 30 / 0.62);
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 92dvh;
+  margin: 0;
+}
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 28rem);
+  height: 100dvh;
+  margin: 0;
+}
+@media (min-width: 48rem) {
+  .sheet {
+    inset: 0;
+    width: min(100% - 4rem, 56rem);
+    height: fit-content;
+    max-height: 88dvh;
+    margin: auto;
+  }
+}
+.sheet[open] {
+  animation: sheet-in 0.32s var(--ease-out);
+}
+.drawer[open] {
+  animation: drawer-in 0.32s var(--ease-out);
+}
+dialog[open]::backdrop {
+  animation: fade-in 0.25s;
+}
+@keyframes sheet-in {
+  from { transform: translateY(2.5rem); opacity: 0; }
+}
+@keyframes drawer-in {
+  from { transform: translateX(3rem); opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes toast-in {
+  from { transform: translateY(100%); }
+}
+.toast {
+  animation: toast-in 0.3s var(--ease-out);
+}
+@keyframes simmer {
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+.simmer {
+  animation: simmer 1.3s ease-in-out infinite;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

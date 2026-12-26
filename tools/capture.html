@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Dev only: scripts/render-stills.mjs opens this to photograph the hero scene for its still images. -->
+<canvas id="c" style="width: 960px; height: 960px"></canvas>
+<script type="module">
+  import { createScene } from '/src/hero/scene.ts';
+  import { REGIONS } from '/src/data/site.ts';
+  const canvas = document.getElementById('c');
+  const scene = await createScene(canvas, REGIONS.map((r) => ({ surface: `/dishes/${r.heroDish}-surface.webp`, colour: r.colour })));
+  window.shoot = async (t, size, type = 'image/webp') => {
+    scene.seek(t);
+    const bitmap = await createImageBitmap(canvas);
+    const out = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const g = out.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(bitmap, 0, 0, size, size);
+    return out.toDataURL(type, 0.84);
+  };
+</script>
