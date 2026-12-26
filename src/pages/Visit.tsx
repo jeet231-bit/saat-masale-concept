@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { BRAND, DELIVERY_AREAS, RULES, VISIT } from '../data/site';
 import { rupees } from '../lib/order';
 
@@ -34,9 +35,9 @@ export function Visit() {
             ))}
           </address>
           <p className="mt-4 max-w-md">On a live site, this is where the map, parking notes and nearest station would go.</p>
-          <Link to="/reserve" className="btn btn-order mt-6">
-            Reserve a table
-          </Link>
+          <Button asChild className="mt-6">
+            <Link to="/reserve">Reserve a table</Link>
+          </Button>
         </section>
         <section>
           <h2 className="display text-3xl">Contact</h2>

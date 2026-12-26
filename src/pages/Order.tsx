@@ -1,8 +1,12 @@
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { Bill } from '../components/bits';
-import { billRows } from '../components/ordering';
+import { billRows } from '../components/cart-parts';
 import { BRAND } from '../data/site';
+import { Calm } from '../lib/motion';
 import { describe, dish, rupees, stageOf, stagesFor, totals, unitPrice, type Order as OrderType } from '../lib/order';
 import { useNow, useReady, useStore } from '../lib/store';
 
@@ -13,7 +17,12 @@ export function Order() {
   const id = params.get('id');
   const order = id ? orders.find((o) => o.id === id) : undefined;
 
-  if (ready && order) return <Tracker order={order} />;
+  if (ready && order)
+    return (
+      <Calm>
+        <Tracker order={order} />
+      </Calm>
+    );
   return (
     <div className="wrap min-h-[60vh] py-10 lg:py-14">
       <h1 tabIndex={-1} className="display text-5xl lg:text-6xl">
@@ -22,9 +31,9 @@ export function Order() {
       {ready ? (
         <>
           <p className="mt-6 max-w-md text-lg">{id ? `We can’t find order ${id} in this browser. Concept orders are only saved on the device that placed them.` : 'Place a concept order and you can follow it from the kitchen to the door here.'}</p>
-          <Link to="/menu" className="btn btn-order mt-6">
-            See the menu
-          </Link>
+          <Button asChild className="mt-6">
+            <Link to="/menu">See the menu</Link>
+          </Button>
         </>
       ) : (
         <p className="mt-6 text-lg">Looking up your order…</p>
@@ -59,7 +68,11 @@ function Tracker({ order }: { order: OrderType }) {
             Order {order.id} for {order.name}
           </p>
           <h1 tabIndex={-1} className="display mt-1 text-5xl lg:text-7xl">
-            {stages[stage]}
+            <AnimatePresence mode="wait" initial={false}>
+              <m.span key={stage} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="block">
+                {stages[stage]}
+              </m.span>
+            </AnimatePresence>
           </h1>
           <p aria-live="polite" className="mt-3 text-xl">
             <span className="sr-only">Status: {stages[stage]}. </span>
@@ -68,7 +81,7 @@ function Tracker({ order }: { order: OrderType }) {
 
           <ol className="relative mt-10 grid grid-cols-4">
             <li aria-hidden="true" className="absolute top-7 right-[12.5%] left-[12.5%] h-1.5 bg-white sm:top-9">
-              <span className="block h-full origin-left bg-kokum transition-transform duration-1000 ease-out" style={{ transform: `scaleX(${stage / 3})` }} />
+              <m.span initial={false} animate={{ scaleX: stage / 3 }} transition={{ duration: 0.9 }} className="block h-full origin-left bg-kokum" />
             </li>
             {stages.map((s, i) => (
               <li key={s} aria-current={i === stage ? 'step' : undefined} className="relative flex flex-col items-center gap-3 px-1 text-center">
@@ -94,10 +107,12 @@ function Tracker({ order }: { order: OrderType }) {
           <div className="on-dark mt-8 max-w-xl bg-kokum p-6 text-white">
             <h2 className="text-xl font-bold">Now see it from the kitchen</h2>
             <p className="mt-2">Open the kitchen screen in a second tab and move this order along yourself. This page follows.</p>
-            <a href="/kitchen" target="_blank" rel="noreferrer" className="btn mt-5 bg-turmeric text-kokum hover:bg-white">
+            <Button asChild variant="turmeric" className="mt-5">
+              <a href="/kitchen" target="_blank" rel="noreferrer">
               Open the kitchen screen
               <span className="sr-only"> in a new tab</span>
             </a>
+            </Button>
           </div>
           <Link to="/menu" className="link mt-8 inline-block font-semibold">
             Order something else

@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { DishImage, Heat, VegMark } from '../components/bits';
 import { MenuRow, useOrdering } from '../components/ordering';
 import { REGIONS, RULES, SIGNATURES, SPECIALS } from '../data/site';
@@ -37,9 +38,9 @@ export function Home() {
               <div className="on-dark">
                 <h3 className="display text-4xl">{lead.name}</h3>
                 <p className="mt-3 text-lg leading-snug">{lead.description} This is the hottest thing we make, and the one people come back for.</p>
-                <button type="button" onClick={() => add(lead)} className="btn mt-6 bg-turmeric text-kokum hover:bg-white">
+                <Button variant="turmeric" onClick={() => add(lead)} className="mt-6">
                   Add<span className="sr-only"> {lead.name}</span> <span className="tabular-nums">{rupees(lead.price)}</span>
-                </button>
+                </Button>
               </div>
             </article>
             <div className="grid content-between gap-10">
@@ -98,16 +99,16 @@ export function Home() {
               </div>
             ))}
           </dl>
-          <Link to="/menu" className="btn btn-order mt-7 text-lg">
-            Order now
-          </Link>
+          <Button asChild size="lg" className="mt-7">
+            <Link to="/menu">Order now</Link>
+          </Button>
         </div>
         <div className="self-end bg-turmeric p-7 lg:p-9">
           <h2 className="display text-3xl">Bring people. Order all seven.</h2>
           <p className="mt-3 text-lg">A table of six can get through every region on the menu. We have counted.</p>
-          <Link to="/reserve" className="btn btn-line mt-6">
-            Reserve a table
-          </Link>
+          <Button asChild variant="outline" className="mt-6">
+            <Link to="/reserve">Reserve a table</Link>
+          </Button>
         </div>
       </section>
     </>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
+import { MenuIcon, XIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { BRAND, NAV, PAGES, type RoutePath } from '../data/site';
 import { count } from '../lib/order';
 import { useStore } from '../lib/store';
@@ -70,15 +72,13 @@ function Header() {
             ))}
           </ul>
         </nav>
-        <button type="button" onClick={openCart} className="flex min-h-11 items-center gap-2 bg-chilli px-3 font-semibold sm:px-4 text-white hover:bg-chilli-dark" aria-label={`Cart ${n} ${n === 1 ? 'item' : 'items'}, open`}>
+        <Button size="sm" onClick={openCart} aria-label={`Cart ${n} ${n === 1 ? 'item' : 'items'}, open`} className="px-3 sm:px-4">
           Cart{' '}
           <span className="min-w-6 bg-white px-1.5 text-center text-kokum tabular-nums">{n}</span>
-        </button>
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Pages" className="grid size-11 place-items-center border-2 border-kokum md:hidden">
-          <svg viewBox="0 0 20 14" className="w-5 stroke-kokum" strokeWidth="2.4" aria-hidden="true">
-            {open ? <path d="m4 1 12 12M16 1 4 13" /> : <path d="M0 2h20M0 7h20M0 12h20" />}
-          </svg>
-        </button>
+        </Button>
+        <Button variant="outline" size="icon" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Pages" className="md:hidden">
+          {open ? <XIcon /> : <MenuIcon />}
+        </Button>
       </div>
       <nav id="mobile-nav" aria-label="Main, mobile" hidden={!open} className="border-t border-steel-line md:hidden">
         <ul className="wrap pb-3">

@@ -1,9 +1,20 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { CalendarIcon } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
-import { Field, Stepper } from '../components/bits';
+import { Button } from '@/components/ui/button';
+import { FieldError, FieldLegend, FieldSet } from '@/components/ui/field';
+import { controlClass, Input } from '@/components/ui/input';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { FormField, Stepper } from '../components/bits';
 import { BRAND, RULES } from '../data/site';
 import { addDays, longDate, mumbai, tableTimes } from '../lib/order';
 import { useReady } from '../lib/store';
+
+// The calendar is only fetched when someone reaches for the date.
+const loadCalendar = () => import('@/components/ui/calendar');
+const Calendar = lazy(() => loadCalendar().then((m) => ({ default: m.Calendar })));
 
 interface Booking {
   date: string;
@@ -37,12 +48,12 @@ export function Reserve() {
             <p className="mt-1 text-lg">There’s no table to turn up to. On a live site, this is where the guest and the restaurant both get a confirmation.</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/menu" className="btn btn-order">
-              Read the menu
-            </Link>
-            <button type="button" onClick={() => setBooking(null)} className="btn btn-line">
+            <Button asChild>
+              <Link to="/menu">Read the menu</Link>
+            </Button>
+            <Button variant="outline" onClick={() => setBooking(null)}>
               Change the booking
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -56,7 +67,7 @@ export function Reserve() {
             Reserve a table
           </h1>
           <p className="mt-5 max-w-md text-lg">Tables are held for 15 minutes. For more than {RULES.maxParty} people, book two tables and we’ll push them together.</p>
-          <img src="/hero/thali-560.webp" alt="" width="560" height="560" className="mt-6 hidden w-full lg:block" />
+          <img src="/hero/thali-560.webp" alt="" width="560" height="560" loading="lazy" className="mt-6 hidden w-full lg:block" />
         </div>
       </div>
       <div className="px-5 py-12 lg:py-20 lg:pl-16">
@@ -66,74 +77,133 @@ export function Reserve() {
   );
 }
 
+const SITTINGS = [
+  { id: 'lunch', name: 'Lunch', from: 12, to: 16 },
+  { id: 'afternoon', name: 'Afternoon', from: 16, to: 19 },
+  { id: 'dinner', name: 'Dinner', from: 19, to: 24 },
+];
+const hourOf = (time: string) => (Number(time.split(':')[0]) % 12) + (time.endsWith('pm') ? 12 : 0);
+
+/** The calendar works in local dates; bookings are plain YYYY-MM-DD strings. */
+const toDate = (s: string) => new Date(`${s}T12:00:00`);
+const toKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 function BookingForm({ onBook }: { onBook: (b: Booking) => void }) {
   const [now] = useState(() => Date.now());
   const today = mumbai(now).date;
   const firstDate = tableTimes(today, now).length ? today : addDays(today, 1);
   const lastDate = addDays(today, RULES.bookingDays);
   const [date, setDate] = useState(firstDate);
+  const [picking, setPicking] = useState(false);
+  const [sitting, setSitting] = useState('dinner');
   const [time, setTime] = useState('');
   const [people, setPeople] = useState(2);
   const [name, setName] = useState('');
-  const [errors, setErrors] = useState<{ date?: string; time?: string; name?: string }>({});
-  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= firstDate && date <= lastDate;
-  const times = validDate ? tableTimes(date, now) : [];
+  const [errors, setErrors] = useState<{ time?: string; name?: string }>({});
+  const times = tableTimes(date, now);
+  const sittings = SITTINGS.map((s) => ({ ...s, times: times.filter((t) => hourOf(t) >= s.from && hourOf(t) < s.to) }));
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const found: typeof errors = {};
-    if (!validDate) found.date = `Choose a date from ${longDate(firstDate)} to ${longDate(lastDate)}.`;
     if (!times.includes(time)) found.time = 'Choose a time.';
     if (!name.trim()) found.name = 'Add a name for the table.';
     setErrors(found);
-    if (found.date) document.getElementById('date')?.focus();
-    else if (found.time) document.querySelector<HTMLElement>('input[name="time"]')?.focus();
+    if (found.time) document.querySelector<HTMLElement>('[data-state=active] [role=radio]')?.focus();
     else if (found.name) document.getElementById('booking-name')?.focus();
     else onBook({ date, time, people, name: name.trim() });
   }
 
   return (
     <form noValidate onSubmit={submit} className="space-y-8">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="date" label="Date" error={errors.date}>
-          {(p) => <input {...p} type="date" className="field" min={firstDate} max={lastDate} value={date} onChange={(e) => {
-                setDate(e.target.value);
-                setErrors((x) => ({ ...x, date: undefined }));
-              }} />}
-        </Field>
+      <div className="grid gap-6 sm:grid-cols-[1fr_auto]">
+        <FormField id="date" label="Date">
+          {(p) => (
+            <Popover open={picking} onOpenChange={setPicking}>
+              <PopoverTrigger {...p} aria-label={`Date, ${longDate(date)}`} className={`${controlClass} flex cursor-pointer items-center justify-between gap-3`} onPointerEnter={loadCalendar} onFocus={loadCalendar}>
+                {longDate(date)}
+                <CalendarIcon className="size-5" />
+              </PopoverTrigger>
+              <PopoverContent aria-label="Choose a date">
+                <Suspense fallback={<div className="h-[22rem] w-[min(19.25rem,100vw-4.5rem)]" />}>
+                  <Calendar
+                    mode="single"
+                    required
+                    autoFocus
+                    selected={toDate(date)}
+                    defaultMonth={toDate(date)}
+                    startMonth={toDate(firstDate)}
+                    endMonth={toDate(lastDate)}
+                    disabled={{ before: toDate(firstDate), after: toDate(lastDate) }}
+                    onSelect={(d) => {
+                      setDate(toKey(d));
+                      setPicking(false);
+                    }}
+                  />
+                </Suspense>
+              </PopoverContent>
+            </Popover>
+          )}
+        </FormField>
         <div>
           <p className="mb-1.5 font-semibold">People</p>
           <Stepper value={people} max={RULES.maxParty} onChange={setPeople} label="People at the table" />
         </div>
       </div>
-      <fieldset aria-describedby={errors.time ? 'time-error' : undefined}>
-        <legend className="mb-2 font-semibold">Time</legend>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-          {times.map((t) => (
-            <label key={t} className="choice !justify-center !px-1 tabular-nums">
-              <input type="radio" name="time" checked={time === t} onChange={() => {
+
+      <FieldSet aria-describedby={errors.time ? 'time-error' : undefined}>
+        <FieldLegend>Time{times.includes(time) && <span className="font-normal">, {time}</span>}</FieldLegend>
+        <Tabs value={sittings.find((s) => s.id === sitting && s.times.length)?.id ?? sittings.find((s) => s.times.length)?.id} onValueChange={setSitting}>
+          <TabsList aria-label="Sitting" className="border-b-2 border-kokum">
+            {sittings.map((s) => (
+              <TabsTrigger key={s.id} value={s.id} disabled={!s.times.length} className="px-4">
+                {s.name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {sittings.map((s) => (
+            <TabsContent key={s.id} value={s.id} className="min-h-[9.5rem] pt-3">
+              <ToggleGroup
+                type="single"
+                aria-label={`${s.name} times`}
+                value={time}
+                onValueChange={(t) => {
+                  if (!t) return;
                   setTime(t);
                   setErrors((x) => ({ ...x, time: undefined }));
-                }} />
-              {t}
-            </label>
+                }}
+                className="grid w-full grid-cols-3 gap-2 sm:grid-cols-4"
+              >
+                {s.times.map((t) => (
+                  <ToggleGroupItem key={t} value={t} className="min-h-12 px-1">
+                    {t}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </TabsContent>
           ))}
-        </div>
-        {!validDate && <p>Choose a date to see the times.</p>}
-        {errors.time && (
-          <p id="time-error" className="mt-2 font-medium text-chilli-dark">
-            {errors.time}
-          </p>
-        )}
-      </fieldset>
-      <Field id="booking-name" label="Name" hint="A first name is plenty. It stays in this browser tab." error={errors.name}>
-        {(p) => <input {...p} className="field" autoComplete="off" maxLength={40} value={name} onChange={(e) => {
+        </Tabs>
+        {errors.time && <FieldError id="time-error">{errors.time}</FieldError>}
+      </FieldSet>
+
+      <FormField id="booking-name" label="Name" hint="A first name is plenty. It stays in this browser tab." error={errors.name}>
+        {(p) => (
+          <Input
+            {...p}
+            autoComplete="off"
+            maxLength={40}
+            value={name}
+            onChange={(e) => {
               setName(e.target.value);
               setErrors((x) => ({ ...x, name: undefined }));
-            }} />}
-      </Field>
+            }}
+          />
+        )}
+      </FormField>
       <div>
-        <button className="btn btn-order w-full text-lg sm:w-auto">Reserve this table</button>
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
+          Reserve this table
+        </Button>
         <p className="mt-3 text-sm">This is a concept, so no booking is made.</p>
       </div>
     </form>

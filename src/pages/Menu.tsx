@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { MenuRow } from '../components/ordering';
 import { DISHES, REGIONS, SECTIONS, type SectionId } from '../data/site';
 
 const HEATS = [
   ['any', 'Any heat'],
-  ['mild', 'Mild or none'],
+  ['mild', 'Mild'],
   ['medium', 'Medium'],
   ['hot', 'Hot'],
 ] as const;
@@ -52,21 +56,18 @@ export function Menu() {
           <h1 tabIndex={-1} className="display text-5xl lg:text-7xl">
             The menu
           </h1>
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="choice !min-h-11">
-              <input type="checkbox" checked={veg} onChange={() => setVeg(!veg)} />
-              <span className="font-medium">{veg ? 'Veg only, on' : 'Veg only'}</span>
-            </label>
-            <label htmlFor="heat" className="sr-only">
-              Spice level
-            </label>
-            <select id="heat" value={heat} onChange={(e) => setHeat(e.target.value as HeatFilter)} className="field !min-h-11 !w-auto font-medium">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Label className="flex min-h-11 cursor-pointer items-center gap-3">
+              <Switch checked={veg} onCheckedChange={setVeg} />
+              Veg only
+            </Label>
+            <ToggleGroup type="single" aria-label="Spice level" value={heat} onValueChange={(v) => v && setHeat(v as HeatFilter)}>
               {HEATS.map(([v, l]) => (
-                <option key={v} value={v}>
+                <ToggleGroupItem key={v} value={v} className="-ml-[1.5px] border-kokum first:ml-0">
                   {l}
-                </option>
+                </ToggleGroupItem>
               ))}
-            </select>
+            </ToggleGroup>
           </div>
         </div>
       </div>
@@ -121,16 +122,16 @@ export function Menu() {
           {!total && (
             <div className="pt-14">
               <h2 className="display text-3xl">Nothing matches both of those</h2>
-              <button
-                type="button"
-                className="btn btn-line mt-5"
+              <Button
+                variant="outline"
+                className="mt-5"
                 onClick={() => {
                   setVeg(false);
                   setHeat('any');
                 }}
               >
                 Show the whole menu
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -1,5 +1,8 @@
-// Small shared pieces: marks, pictures, steppers, dialogs and form fields.
-import { useEffect, useRef, type ReactNode } from 'react';
+// Small shared pieces: marks, pictures, steppers, form fields and the bill.
+import { MinusIcon, PlusIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Button } from '@/components/ui/button';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 import type { Dish } from '../data/site';
 
 export function Mark({ className = 'size-9' }: { className?: string }) {
@@ -53,68 +56,32 @@ export function DishImage({ dish, sizes, className = '', eager = false }: { dish
 }
 
 export function Stepper({ value, onChange, min = 1, max = 20, label }: { value: number; onChange: (n: number) => void; min?: number; max?: number; label: string }) {
-  const button = 'grid size-11 place-items-center text-xl font-semibold hover:bg-turmeric disabled:opacity-40 disabled:hover:bg-transparent';
   return (
-    <div role="group" aria-label={label} className="inline-flex items-center border-[1.5px] border-kokum bg-white">
-      <button type="button" className={button} onClick={() => onChange(value - 1)} disabled={value <= min} aria-label={value === 1 && min === 0 ? `Remove, ${label}` : `One fewer, ${label}`}>
-        −
-      </button>
+    <div role="group" aria-label={label} className="inline-flex min-h-12 shrink-0 items-center border-[1.5px] border-kokum bg-white">
+      <Button variant="ghost" size="icon" onClick={() => onChange(value - 1)} disabled={value <= min} aria-label={value === 1 && min === 0 ? `Remove, ${label}` : `One fewer, ${label}`}>
+        <MinusIcon />
+      </Button>
       <output className="min-w-8 text-center font-semibold tabular-nums">{value}</output>
-      <button type="button" className={button} onClick={() => onChange(value + 1)} disabled={value >= max} aria-label={`One more, ${label}`}>
-        +
-      </button>
+      <Button variant="ghost" size="icon" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label={`One more, ${label}`}>
+        <PlusIcon />
+      </Button>
     </div>
   );
 }
 
-export function Dialog({ open, onClose, kind, label, children }: { open: boolean; onClose: () => void; kind: 'sheet' | 'drawer'; label: string; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = ref.current!;
-    if (open && !d.open) d.showModal();
-    if (!open && d.open) d.close();
-  }, [open]);
-  return (
-    <dialog ref={ref} aria-label={label} onClose={onClose} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} className={`${kind} bg-steel p-0`}>
-      {open && children}
-    </dialog>
-  );
-}
-
-export function CloseButton({ onClick, className = '' }: { onClick: () => void; className?: string }) {
-  return (
-    <button type="button" onClick={onClick} aria-label="Close" className={`grid size-11 shrink-0 place-items-center bg-white hover:bg-turmeric ${className}`}>
-      <svg viewBox="0 0 16 16" className="size-4 stroke-kokum" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-        <path d="m2 2 12 12M14 2 2 14" />
-      </svg>
-    </button>
-  );
-}
-
-export function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: (props: { id: string; 'aria-invalid': boolean; 'aria-describedby'?: string }) => ReactNode }) {
+/** A label, a control, and either its hint or its error. */
+export function FormField({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: (props: { id: string; 'aria-invalid'?: true; 'aria-describedby'?: string }) => ReactNode }) {
   const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block font-semibold">
-        {label}
-      </label>
-      {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy })}
-      {error ? (
-        <p id={`${id}-error`} className="mt-1.5 font-medium text-chilli-dark">
-          {error}
-        </p>
-      ) : (
-        hint && (
-          <p id={`${id}-hint`} className="mt-1.5 text-sm text-kokum-soft">
-            {hint}
-          </p>
-        )
-      )}
-    </div>
+    <Field>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      {children({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': describedBy })}
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : hint && <FieldDescription id={`${id}-hint`}>{hint}</FieldDescription>}
+    </Field>
   );
 }
 
-export function Bill({ rows, total }: { rows: [string, string][]; total: string }) {
+export function Bill({ rows, total }: { rows: [string, string][]; total: ReactNode }) {
   return (
     <dl className="tabular-nums">
       {rows.map(([k, v]) => (
