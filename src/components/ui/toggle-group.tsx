@@ -10,7 +10,7 @@ export function ToggleGroupItem({ className, ...props }: ComponentProps<typeof T
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
-      className={cn('min-h-11 cursor-pointer border-[1.5px] border-kokum-soft bg-white px-3 font-medium tabular-nums transition-colors duration-200 hover:border-kokum focus-visible:z-10 data-[state=on]:border-kokum data-[state=on]:bg-kokum data-[state=on]:text-white', className)}
+      className={cn('min-h-11 cursor-pointer border-[1.5px] border-kokum-soft bg-white px-3 text-kokum font-medium tabular-nums transition-colors duration-200 hover:border-kokum focus-visible:z-10 data-[state=on]:border-kokum data-[state=on]:bg-kokum data-[state=on]:text-white', className)}
       {...props}
     />
   );

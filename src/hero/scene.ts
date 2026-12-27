@@ -22,7 +22,7 @@ function steel(): Texture {
   const c = Object.assign(document.createElement('canvas'), { width: 256, height: 256 });
   const g = c.getContext('2d')!;
   const base = g.createLinearGradient(40, 0, 200, 256);
-  for (const [at, colour] of [[0, '#FFFFFF'], [0.28, '#DCE3E4'], [0.46, '#AEB8BB'], [0.54, '#6F7A7F'], [0.62, '#B9C2C3'], [0.8, '#E8D9A8'], [1, '#8A6A2A']] as const) base.addColorStop(at, colour);
+  for (const [at, colour] of [[0, '#FFF3D2'], [0.28, '#E3C07C'], [0.46, '#A97B3A'], [0.54, '#55331A'], [0.62, '#B5843F'], [0.8, '#EBCB88'], [1, '#5A3517']] as const) base.addColorStop(at, colour);
   g.fillStyle = base;
   g.fillRect(0, 0, 256, 256);
   const glow = g.createRadialGradient(88, 70, 4, 88, 70, 74);

@@ -17,7 +17,7 @@ export function Kitchen() {
   const ready = useReady();
   useEffect(ensureBoard, []);
   return (
-    <div className="on-dark min-h-[80vh] bg-kokum text-white">
+    <div className="on-dark min-h-[80vh] bg-night text-ivory">
       <div className="px-5 py-8 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <div>
@@ -150,7 +150,7 @@ function Ticket({ o, stage, now, moved, onMove }: { o: Order; stage: number; now
   const late = stage < 2 && minutes >= 20;
   return (
     <Card>
-      <CardHeader className={late ? 'bg-chilli text-white' : stage === 0 ? 'bg-turmeric' : 'bg-steel-line'}>
+      <CardHeader className={late ? 'bg-chilli text-white' : stage === 0 ? 'bg-turmeric' : 'bg-line'}>
         <span>{o.id}</span>
         <span className="tabular-nums">{minutes < 1 ? 'Just now' : `${minutes} min`}</span>
       </CardHeader>
@@ -162,7 +162,7 @@ function Ticket({ o, stage, now, moved, onMove }: { o: Order; stage: number; now
           <Badge variant="outline">{o.channel === 'whatsapp' ? 'WhatsApp' : 'Website'}</Badge>
         </p>
         {o.slot !== 'As soon as possible' && <p className="font-semibold text-chilli-dark">For {o.slot.toLowerCase()}</p>}
-        <ul className="mt-3 divide-y divide-steel-line border-y border-steel-line">
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {o.lines.map((l) => (
             <li key={l.key} className="grid grid-cols-[1.75rem_1fr] py-2">
               <span className="text-lg leading-tight font-bold tabular-nums">{l.qty}</span>

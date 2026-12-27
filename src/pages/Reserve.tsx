@@ -35,7 +35,7 @@ export function Reserve() {
 
   if (booking)
     return (
-      <div className="bg-turmeric">
+      <div className="plaster on-dark text-ivory">
         <div className="wrap min-h-[70vh] py-14 lg:py-20">
           <h1 ref={heading} tabIndex={-1} className="display max-w-4xl text-5xl lg:text-7xl">
             {booking.name}, your table is set
@@ -43,7 +43,7 @@ export function Reserve() {
           <p className="mt-6 text-2xl leading-snug">
             {longDate(booking.date)} at {booking.time}, for {booking.people === 1 ? 'one' : `${booking.people} people`}.
           </p>
-          <div className="mt-8 max-w-xl border-t-2 border-kokum pt-6">
+          <div className="mt-8 max-w-xl border-t border-turmeric/40 pt-6">
             <p className="text-lg font-bold">{BRAND.conceptDone}</p>
             <p className="mt-1 text-lg">There’s no table to turn up to. On a live site, this is where the guest and the restaurant both get a confirmation.</p>
           </div>
@@ -61,13 +61,17 @@ export function Reserve() {
 
   return (
     <div className="grid lg:grid-cols-[1fr_1.25fr]">
-      <div className="bg-turmeric px-5 py-12 lg:flex lg:justify-end lg:py-20 lg:pr-16">
+      <div className="on-dark relative isolate flex flex-col justify-end overflow-hidden bg-night px-5 pt-44 pb-10 text-ivory lg:items-end lg:pt-20 lg:pr-16 lg:pb-16">
+        <picture>
+          <source type="image/avif" srcSet="/photos/tables-640.avif 640w, /photos/tables-1280.avif 1280w" sizes="(min-width: 64rem) 75vw, 130vw" />
+          <img src="/photos/tables.webp" width="900" height="600" alt="A narrow dining room with laid tables, a leather banquette and low light" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover object-[35%_50%]" />
+        </picture>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-night via-night/60 to-transparent" />
         <div className="lg:w-[30rem]">
           <h1 tabIndex={-1} className="display text-5xl lg:text-7xl">
             Reserve a table
           </h1>
           <p className="mt-5 max-w-md text-lg">Tables are held for 15 minutes. For more than {RULES.maxParty} people, book two tables and we’ll push them together.</p>
-          <img src="/hero/thali-560.webp" alt="" width="560" height="560" loading="lazy" className="mt-6 hidden w-full lg:block" />
         </div>
       </div>
       <div className="px-5 py-12 lg:py-20 lg:pl-16">

@@ -83,7 +83,7 @@ function CheckoutForm() {
           </RadioGroup>
         </FieldSet>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-l-4 border-turmeric bg-steel-light p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-l-4 border-line border-l-turmeric p-4">
           <p className="max-w-md">Please don’t enter real details. Whatever you type stays in this browser.</p>
           <Button
             variant="outline"
@@ -142,7 +142,7 @@ function CheckoutForm() {
         </div>
       </div>
 
-      <aside aria-label="Order summary" className="bg-steel-light p-5 sm:p-7 lg:sticky lg:top-24">
+      <aside aria-label="Order summary" className="border border-line p-5 sm:p-7 lg:sticky lg:top-24">
         <h2 className="display text-2xl">Your order</h2>
         <CartLines lines={cart} />
         <div className="border-t-2 border-kokum pt-4">
@@ -185,7 +185,7 @@ function WhatsApp({ text }: { text: string }) {
         </Button>
       </DialogTrigger>
       <DialogContent>
-        <div className="p-5 pr-18 md:p-7 md:pr-20 md:pb-5">
+        <div className="p-5 md:p-7 md:pr-20 md:pb-5">
           <DialogTitle>Your WhatsApp order, ready to send</DialogTitle>
           <DialogDescription className="mt-2 max-w-xl">On a live site this opens in WhatsApp, already filled in. This is a concept, so WhatsApp hasn’t opened and nothing was sent.</DialogDescription>
         </div>

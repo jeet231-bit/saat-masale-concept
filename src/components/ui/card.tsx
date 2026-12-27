@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 
 export function Card({ className, ...props }: ComponentProps<'div'>) {
-  return <div data-slot="card" className={cn('bg-steel-light text-kokum', className)} {...props} />;
+  return <div data-slot="card" className={cn('bg-ivory text-kokum', className)} {...props} />;
 }
 
 export function CardHeader({ className, ...props }: ComponentProps<'div'>) {

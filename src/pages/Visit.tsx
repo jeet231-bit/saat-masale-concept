@@ -6,17 +6,17 @@ import { rupees } from '../lib/order';
 export function Visit() {
   return (
     <>
-      <div className="on-dark bg-kokum text-white">
+      <div className="plaster on-dark text-ivory">
         <div className="wrap grid gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:py-20">
           <div>
             <h1 tabIndex={-1} className="display text-5xl lg:text-7xl">
               Find us, or have us find you
             </h1>
-            <p className="mt-6 max-w-lg bg-turmeric p-4 text-lg font-medium text-kokum">These details are fictional. {BRAND.name} is a concept, so there is no door to knock on.</p>
+            <p className="mt-6 max-w-lg border-l-4 border-turmeric bg-night/60 p-4 text-lg">These details are fictional. {BRAND.name} is a concept, so there is no door to knock on.</p>
           </div>
           <dl className="self-end text-lg lg:text-xl">
             {VISIT.hours.map((h) => (
-              <div key={h.days} className="flex justify-between gap-6 border-t border-kokum-soft py-4 last:border-b">
+              <div key={h.days} className="flex justify-between gap-6 border-t border-turmeric/30 py-4 last:border-b">
                 <dt>{h.days}</dt>
                 <dd className="text-right font-bold">{h.time}</dd>
               </div>
@@ -53,7 +53,7 @@ export function Visit() {
             , who built it.
           </p>
         </section>
-        <section className="border-t-2 border-kokum pt-8 md:col-span-2">
+        <section className="border-t border-line pt-8 md:col-span-2">
           <h2 className="display text-3xl">Where we deliver</h2>
           <p className="mt-4 max-w-3xl text-lg">
             {DELIVERY_AREAS.slice(0, -1).join(', ')} and {DELIVERY_AREAS.at(-1)}. Delivery is {rupees(RULES.deliveryFee)}, and free when your dishes come to {rupees(RULES.freeDeliveryFrom)} or more.

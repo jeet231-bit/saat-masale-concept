@@ -10,7 +10,7 @@ export function AlertDialogContent({ className, ...props }: ComponentProps<typeo
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay" className="overlay fixed inset-0 z-50 bg-kokum-deep/65" />
-      <AlertDialogPrimitive.Content data-slot="alert-dialog-content" className={cn('dialog-panel fixed inset-0 z-50 m-auto h-fit w-[min(100%-2.5rem,30rem)] bg-steel p-6 text-kokum sm:p-8', className)} {...props} />
+      <AlertDialogPrimitive.Content data-slot="alert-dialog-content" className={cn('dialog-panel fixed inset-0 z-50 m-auto h-fit w-[min(100%-2.5rem,30rem)] bg-ivory p-6 text-kokum sm:p-8', className)} {...props} />
     </AlertDialogPrimitive.Portal>
   );
 }

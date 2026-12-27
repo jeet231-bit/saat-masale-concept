@@ -40,6 +40,8 @@ for (const [path, page] of Object.entries(PAGES)) {
     '<meta property="og:image:alt" content="A thali of seven regional dishes beside the words Seven masalas. One kitchen." />',
     '<meta name="twitter:card" content="summary_large_image" />',
     ...fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
+    // The dark plaster fills the first screen of these pages, so it should not wait for the stylesheet.
+    ...(['/menu', '/about', '/visit'].includes(path) ? ['<link rel="preload" href="/photos/plaster-phone.avif" as="image" type="image/avif" media="(max-width: 39.99rem)" />'] : []),
     ...(existsSync(pageFile(path)) ? [...chunksOf(pageFile(path))].map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`) : []),
   ].join('\n    ');
   const body = await render(path);

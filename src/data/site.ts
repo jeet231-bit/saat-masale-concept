@@ -108,7 +108,7 @@ export const REGIONS: Region[] = [
     id: 'kashmir', name: 'Kashmir', devanagari: 'कश्मीर', masala: 'Ver masala',
     ingredients: 'Kashmiri chilli, praan shallot, garlic, dry ginger, black cardamom',
     story: 'Ver is pounded, shaped into discs and dried in the sun. We crumble a piece in at the end, the way you would season with stock.',
-    colour: '#8E1B22', heroDish: 'nadru-yakhni',
+    colour: '#8E1B22', heroDish: 'rogan-josh',
   },
   {
     id: 'kathiawar', name: 'Kathiawar', devanagari: 'काठियावाड', masala: 'Lasaniyo masalo',
@@ -120,7 +120,7 @@ export const REGIONS: Region[] = [
 
 export const SECTIONS: { id: SectionId; name: string; note: string }[] = [
   ...REGIONS.map((r) => ({ id: r.id as SectionId, name: r.name, note: `${r.masala}: ${r.ingredients.toLowerCase()}.` })),
-  { id: 'breads', name: 'Breads and rice', note: 'Made to order. One portion is two breads, or rice for one.' },
+  { id: 'breads', name: 'Breads and rice', note: 'Made to order, in portions for one.' },
   { id: 'sweets', name: 'Sweet and cold', note: 'To finish with, or to put a fire out.' },
 ];
 
@@ -156,45 +156,45 @@ export interface Dish {
 export const DISHES: Dish[] = [
   // Kolhapur
   { id: 'tambda-rassa', section: 'kolhapur', name: 'Tambda Rassa Chicken', description: 'Chicken on the bone in a thin, brick-red broth. Pour it, don’t spoon it.', veg: false, spice: 3, price: 420, half: 260, contains: ['Coconut', 'Sesame'], addons: ['rassa', 'egg', 'kachumber'] },
-  { id: 'pandhra-rassa', section: 'kolhapur', name: 'Pandhra Rassa Mutton', description: 'The white one: mutton stock, coconut milk and white pepper. Gentle until the last sip.', veg: false, spice: 1, price: 480, half: 290, contains: ['Coconut', 'Nuts', 'Sesame'], addons: ['rassa', 'kachumber'] },
-  { id: 'akkha-masoor', section: 'kolhapur', name: 'Akkha Masoor', description: 'Whole brown lentils cooked down on the highway-dhaba plan: slowly, with plenty of garlic.', veg: true, spice: 2, price: 280, half: 170, contains: ['Dairy'], addons: ['butter', 'onions', 'kachumber'] },
+  { id: 'pandhra-rassa', section: 'kolhapur', name: 'Pandhra Rassa', description: 'The white one: a thin broth of chicken stock, coconut milk and white pepper. Gentle until the last sip.', veg: false, spice: 1, price: 240, half: 150, contains: ['Coconut', 'Nuts', 'Sesame'], addons: ['rassa', 'kachumber'] },
+  { id: 'akkha-masoor', section: 'kolhapur', name: 'Akkha Masoor', description: 'Whole brown lentils cooked down slowly with plenty of garlic, highway-dhaba style. Best over rice.', veg: true, spice: 2, price: 280, half: 170, contains: ['Dairy'], addons: ['butter', 'onions', 'kachumber'] },
   // Malvan
-  { id: 'surmai-fry', section: 'malvan', name: 'Surmai Tawa Fry', description: 'Two kingfish steaks, rubbed with Malvani masala and crusted in semolina.', veg: false, spice: 2, price: 560, contains: ['Fish', 'Gluten'], addons: ['kachumber', 'papad'] },
+  { id: 'surmai-fry', section: 'malvan', name: 'Surmai Tawa Fry', description: 'Kingfish steaks, rubbed with Malvani masala and crusted in semolina.', veg: false, spice: 2, price: 560, contains: ['Fish', 'Gluten'], addons: ['kachumber', 'papad'] },
   { id: 'prawn-sukka', section: 'malvan', name: 'Kolambi Sukka', description: 'Prawns tossed nearly dry with fresh coconut, kokum and curry leaf.', veg: false, spice: 2, price: 520, half: 320, contains: ['Shellfish', 'Coconut'], addons: ['kachumber', 'papad'] },
-  { id: 'kaju-usal', section: 'malvan', name: 'Kaju Usal', description: 'Tender cashews in a loose coconut gravy, as good with bhakri as with rice.', veg: true, spice: 1, price: 390, half: 240, contains: ['Nuts', 'Coconut'], addons: ['kachumber', 'papad'] },
+  { id: 'kaju-usal', section: 'malvan', name: 'Kaju Usal', description: 'Tender cashews in a thick coconut gravy, as good with bhakri as with rice.', veg: true, spice: 1, price: 390, half: 240, contains: ['Nuts', 'Coconut'], addons: ['kachumber', 'papad'] },
   // Chettinad
   { id: 'chicken-chettinad', section: 'chettinad', name: 'Chicken Chettinad', description: 'Black pepper, roasted coconut and kalpasi, reduced until it clings to the chicken.', veg: false, spice: 3, price: 440, half: 270, contains: ['Coconut'], addons: ['egg', 'onions'] },
-  { id: 'mushroom-varuval', section: 'chettinad', name: 'Kaalan Milagu Varuval', description: 'Button mushrooms dry-roasted with crushed pepper and shallots.', veg: true, spice: 2, price: 340, half: 210, contains: ['Coconut'], addons: ['onions', 'papad'] },
+  { id: 'mushroom-varuval', section: 'chettinad', name: 'Kaalan Milagu Varuval', description: 'Button mushrooms fried in ghee with crushed pepper and shallots.', veg: true, spice: 2, price: 340, half: 210, contains: ['Dairy'], addons: ['onions', 'papad'] },
   { id: 'kuzhi-paniyaram', section: 'chettinad', name: 'Kuzhi Paniyaram', description: 'Seven crisp rice-batter dumplings, soft in the middle, with green chilli and mustard seed.', veg: true, spice: 1, price: 240, contains: ['Mustard'], addons: ['ghee'] },
   // Awadh
-  { id: 'galouti-kebab', section: 'awadh', name: 'Galouti Kebab', description: 'Five patties of finely minced mutton on a saffron flatbread. No chewing needed.', veg: false, spice: 1, price: 540, contains: ['Dairy', 'Gluten', 'Nuts'], addons: ['onions', 'kachumber'] },
+  { id: 'galouti-kebab', section: 'awadh', name: 'Galouti Kebab', description: 'Five patties of finely minced mutton, seared on the tawa. No chewing needed.', veg: false, spice: 1, price: 540, contains: ['Dairy', 'Nuts'], addons: ['onions', 'kachumber'] },
   { id: 'mutton-nihari', section: 'awadh', name: 'Mutton Nihari', description: 'Shank cooked overnight until the marrow thickens the gravy.', veg: false, spice: 2, price: 560, half: 340, contains: ['Gluten', 'Dairy'], addons: ['ghee', 'onions'] },
   { id: 'subz-tehri', section: 'awadh', name: 'Subz Tehri', description: 'Yellow rice, potato, peas and carrot, sealed in the pot and opened at the pass.', veg: true, spice: 1, price: 320, half: 200, contains: ['Dairy'], addons: ['ghee', 'onions', 'papad'] },
   // Bengal
-  { id: 'shorshe-maach', section: 'bengal', name: 'Shorshe Maach', description: 'Bhetki in a sharp yellow mustard gravy with slit green chillies. It clears the head.', veg: false, spice: 2, price: 540, half: 330, contains: ['Fish', 'Mustard'], addons: ['kachumber'] },
-  { id: 'kosha-mangsho', section: 'bengal', name: 'Kosha Mangsho', description: 'Mutton stirred in its own masala for three hours, with potato to catch the rest.', veg: false, spice: 2, price: 550, half: 335, contains: ['Mustard', 'Dairy'], addons: ['onions', 'kachumber'] },
-  { id: 'cholar-dal', section: 'bengal', name: 'Cholar Dal', description: 'Chana dal with coconut chips, raisins and a little sugar.', veg: true, spice: 1, price: 270, half: 165, contains: ['Coconut', 'Dairy'], addons: ['ghee', 'papad'] },
+  { id: 'shorshe-maach', section: 'bengal', name: 'Shorshe Maach', description: 'Fish steaks on the bone in a sharp yellow mustard gravy, with whole green chillies. It clears the head.', veg: false, spice: 2, price: 540, half: 330, contains: ['Fish', 'Mustard'], addons: ['kachumber'] },
+  { id: 'kosha-mangsho', section: 'bengal', name: 'Kosha Mangsho', description: 'Mutton on the bone, stirred in its own masala for three hours until it turns dark and clings.', veg: false, spice: 2, price: 550, half: 335, contains: ['Mustard', 'Dairy'], addons: ['onions', 'kachumber'] },
+  { id: 'cholar-dal', section: 'bengal', name: 'Cholar Dal', description: 'Chana dal with whole spices popped in ghee, a green chilli and a little sugar.', veg: true, spice: 1, price: 270, half: 165, contains: ['Dairy', 'Mustard'], addons: ['ghee', 'papad'] },
   // Kashmir
   { id: 'rogan-josh', section: 'kashmir', name: 'Rogan Josh', description: 'Mutton in a red oil coloured by Kashmiri chilli, with dry ginger and fennel.', veg: false, spice: 2, price: 560, half: 340, contains: ['Dairy'], addons: ['ghee', 'onions'] },
   { id: 'dum-olav', section: 'kashmir', name: 'Dum Olav', description: 'Baby potatoes, pricked, fried and simmered until the gravy reaches the centre.', veg: true, spice: 2, price: 310, half: 190, contains: ['Dairy', 'Mustard'], addons: ['ghee', 'papad'] },
-  { id: 'nadru-yakhni', section: 'kashmir', name: 'Nadru Yakhni', description: 'Lotus stem in a warm yoghurt gravy with fennel and dried mint.', veg: true, spice: 0, price: 350, half: 215, contains: ['Dairy'], addons: ['ghee'] },
+  { id: 'kokur-yakhni', section: 'kashmir', name: 'Kokur Yakhni', description: 'Chicken in a warm white yoghurt gravy with fennel and dried mint.', veg: false, spice: 0, price: 440, half: 270, contains: ['Dairy'], addons: ['ghee'] },
   // Kathiawar
-  { id: 'sev-tameta', section: 'kathiawar', name: 'Sev Tameta', description: 'Sour, garlicky tomatoes under a heap of thick sev. Eat it before the sev gives in.', veg: true, spice: 2, price: 260, half: 160, contains: ['Peanut oil'], addons: ['sev', 'kachumber'] },
-  { id: 'ringan-olo', section: 'kathiawar', name: 'Ringan no Olo', description: 'Aubergine charred whole over the flame, then mashed with spring onion and white butter.', veg: true, spice: 2, price: 290, half: 175, contains: ['Dairy', 'Peanut oil'], addons: ['butter', 'kachumber'] },
-  { id: 'lasaniya-batata', section: 'kathiawar', name: 'Lasaniya Batata', description: 'Small potatoes in wet garlic and chilli. The loudest dish on the menu.', veg: true, spice: 3, price: 250, half: 155, contains: ['Peanut oil'], addons: ['sev', 'butter'] },
+  { id: 'sev-tameta', section: 'kathiawar', name: 'Sev Tameta', description: 'Sour, garlicky tomatoes with a heap of thick sev stirred through. Eat it before the sev gives in.', veg: true, spice: 2, price: 260, half: 160, contains: ['Peanut oil'], addons: ['sev', 'kachumber'] },
+  { id: 'ringan-olo', section: 'kathiawar', name: 'Ringan no Olo', description: 'Aubergine charred whole over the flame, then mashed with spring onion and green chilli.', veg: true, spice: 2, price: 290, half: 175, contains: ['Peanut oil'], addons: ['butter', 'kachumber'] },
+  { id: 'lasaniya-batata', section: 'kathiawar', name: 'Bharela Bateka', description: 'Small whole potatoes stuffed and simmered in garlic and chilli. The loudest dish on the menu.', veg: true, spice: 3, price: 250, half: 155, contains: ['Peanut oil'], addons: ['sev', 'butter'] },
   // Breads and rice
-  { id: 'jowar-bhakri', section: 'breads', name: 'Jowar Bhakri', description: 'Two sorghum breads patted out by hand, with white butter.', veg: true, spice: 0, price: 80, contains: ['Dairy'], addons: [] },
-  { id: 'khamiri-roti', section: 'breads', name: 'Khamiri Roti', description: 'Two soft, slightly sour breads from an overnight dough.', veg: true, spice: 0, price: 110, contains: ['Gluten', 'Dairy', 'Sesame'], addons: [] },
+  { id: 'jowar-bhakri', section: 'breads', name: 'Jowar Bhakri', description: 'Small sorghum breads patted out by hand, with chilli thecha and chopped onion.', veg: true, spice: 0, price: 80, contains: ['Peanuts'], addons: [] },
+  { id: 'khamiri-roti', section: 'breads', name: 'Khamiri Roti', description: 'Two soft, slightly sour breads from an overnight dough.', veg: true, spice: 0, price: 110, contains: ['Gluten', 'Dairy'], addons: [] },
   { id: 'ghee-parotta', section: 'breads', name: 'Ghee Parotta', description: 'Two coiled, flaky breads, crushed between the palms at the last second.', veg: true, spice: 0, price: 120, contains: ['Gluten', 'Dairy'], addons: [] },
   { id: 'ambemohar-rice', section: 'breads', name: 'Ambemohar Rice', description: 'Short-grain rice from Maharashtra that smells faintly of mango blossom.', veg: true, spice: 0, price: 130, contains: [], addons: [] },
   // Sweet and cold
-  { id: 'shahi-tukda', section: 'sweets', name: 'Shahi Tukda', description: 'Bread fried in ghee, soaked in saffron syrup and topped with thickened milk.', veg: true, spice: 0, price: 210, contains: ['Gluten', 'Dairy', 'Nuts'], addons: [] },
-  { id: 'mishti-doi', section: 'sweets', name: 'Mishti Doi', description: 'Caramelised yoghurt, set overnight in a clay cup that you keep.', veg: true, spice: 0, price: 140, contains: ['Dairy', 'Nuts'], addons: [] },
+  { id: 'shahi-tukda', section: 'sweets', name: 'Shahi Tukda', description: 'Bread fried in ghee, soaked in syrup and topped with thickened milk, cashews and raisins.', veg: true, spice: 0, price: 210, contains: ['Gluten', 'Dairy', 'Nuts'], addons: [] },
+  { id: 'mishti-doi', section: 'sweets', name: 'Mishti Doi', description: 'Caramelised yoghurt, set overnight in a clay bowl that you keep.', veg: true, spice: 0, price: 140, contains: ['Dairy', 'Nuts'], addons: [] },
   { id: 'solkadhi', section: 'sweets', name: 'Solkadhi', description: 'Kokum and coconut milk, chilled and pink. Order it with anything hot.', veg: true, spice: 0, price: 110, contains: ['Coconut'], addons: [] },
   { id: 'masala-chaas', section: 'sweets', name: 'Masala Chaas', description: 'Thin buttermilk with roasted cumin and black salt.', veg: true, spice: 0, price: 80, contains: ['Dairy'], addons: [] },
 ];
 
-export const SIGNATURES = ['tambda-rassa', 'shorshe-maach', 'nadru-yakhni'];
+export const SIGNATURES = ['tambda-rassa', 'shorshe-maach', 'dum-olav'];
 
 /** One small set of specials for each day, Sunday first. */
 export const SPECIALS: { dishes: string[]; note: string }[] = [

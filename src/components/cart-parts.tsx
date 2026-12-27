@@ -38,7 +38,7 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
         {lines.map((l) => {
           const d = dish(l.dishId);
           return (
-            <m.li key={l.key} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-b border-steel-line last:border-0">
+            <m.li key={l.key} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-b border-line last:border-0">
               <div className="px-0.5 py-4">
                 <div className="flex items-start justify-between gap-3">
                   <p className="flex items-start gap-2 font-semibold">

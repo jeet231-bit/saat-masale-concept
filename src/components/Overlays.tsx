@@ -62,7 +62,7 @@ export function Overlays({ choosing, setChoosing, cartOpen, setCartOpen, toast, 
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center">
         <AnimatePresence>
           {toast && (
-            <m.div key="toast" initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '50%', opacity: 0 }} className="on-dark pointer-events-auto flex w-full items-center justify-between gap-4 bg-kokum py-2 pr-2 pl-5 text-white sm:mb-6 sm:w-auto">
+            <m.div key="toast" initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '50%', opacity: 0 }} className="on-dark pointer-events-auto flex w-full items-center justify-between gap-4 bg-night py-2 pr-2 pl-5 text-white sm:mb-6 sm:w-auto">
               <span aria-hidden="true">{toast.text}</span>
               <Button variant="turmeric" size="sm" onClick={openCart}>
                 View cart
@@ -95,10 +95,10 @@ function Options({ d, onAdd }: { d: Dish; onAdd: (line: CartLine) => void }) {
       }}
     >
       <div className="grid min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid-cols-[19rem_1fr]">
-        <div className="flex items-center gap-4 bg-turmeric p-5 pr-16 md:block md:p-7">
-          <DishImage dish={d} sizes="(min-width: 48rem) 250px, 110px" className="size-28 shrink-0 md:size-auto" eager />
-          <div>
-            <DialogTitle className="md:mt-5">{d.name}</DialogTitle>
+        <div className="on-dark bg-night text-ivory">
+          <DishImage dish={d} sizes="(min-width: 48rem) 330px, 100vw" className="aspect-[5/3] w-full object-cover md:aspect-[4/3]" eager />
+          <div className="p-5 md:p-7">
+            <DialogTitle>{d.name}</DialogTitle>
             <DialogDescription className="mt-2 text-sm leading-snug md:text-base">{d.description}</DialogDescription>
             <p className="mt-2 text-sm md:mt-4">{d.contains.length ? `Contains ${d.contains.join(', ').toLowerCase()}` : 'No listed allergens'}</p>
           </div>
@@ -154,7 +154,7 @@ function Options({ d, onAdd }: { d: Dish; onAdd: (line: CartLine) => void }) {
           </Field>
         </div>
       </div>
-      <div className="flex items-center gap-3 border-t-2 border-kokum bg-steel-light p-4 md:px-7">
+      <div className="flex items-center gap-3 border-t-2 border-kokum bg-ivory p-4 md:px-7">
         <Stepper value={qty} onChange={setQuantity} label={d.name} />
         <Button type="submit" className="flex-1">
           Add to cart <Amount value={unitPrice(line) * qty} />

@@ -24,7 +24,7 @@ export function App() {
 
 function NotFound() {
   return (
-    <div className="bg-turmeric">
+    <div className="plaster on-dark text-ivory">
       <div className="wrap grid min-h-[70vh] items-center gap-6 py-12 lg:grid-cols-2">
         <div>
           <h1 tabIndex={-1} className="display text-5xl lg:text-7xl">

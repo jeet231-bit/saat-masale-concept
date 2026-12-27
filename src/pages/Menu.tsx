@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { MenuRow } from '../components/ordering';
+import { DishCard } from '../components/ordering';
 import { DISHES, REGIONS, SECTIONS, type SectionId } from '../data/site';
 
 const HEATS = [
@@ -51,7 +51,7 @@ export function Menu() {
 
   return (
     <>
-      <div className="bg-turmeric">
+      <div className="plaster on-dark text-ivory">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-12 gap-y-6 py-10 lg:py-14">
           <h1 tabIndex={-1} className="display text-5xl lg:text-7xl">
             The menu
@@ -76,7 +76,7 @@ export function Menu() {
       </p>
 
       <div className="wrap lg:grid lg:grid-cols-[13rem_1fr] lg:gap-14">
-        <nav aria-label="Menu sections" className="sticky top-[4.1rem] z-20 -mx-5 border-b border-steel-line bg-steel lg:top-20 lg:mx-0 lg:self-start lg:border-0 lg:py-12">
+        <nav aria-label="Menu sections" className="sticky top-[4.1rem] z-20 -mx-5 border-b border-line bg-ivory lg:top-20 lg:mx-0 lg:self-start lg:border-0 lg:py-12">
           <ul ref={strip} className="scroll-x relative flex px-3 lg:flex-col lg:px-0">
             {sections.map((s) => (
               <li key={s.id} className="shrink-0">
@@ -96,9 +96,9 @@ export function Menu() {
           {sections.map((s) => {
             const region = REGIONS.find((r) => r.id === s.id);
             return (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="scroll-mt-10 gap-x-12 border-b border-steel-line pt-12 lg:scroll-mt-0 xl:grid xl:grid-cols-2">
-                <div className={`mb-6 flex items-start gap-4 ${s.dishes.length % 2 ? 'xl:pt-5' : 'xl:col-span-2'}`}>
-                  {region && <span aria-hidden="true" className="mt-1 size-12 shrink-0 rounded-full border-4 border-steel-line" style={{ background: region.colour }} />}
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className="below-fold scroll-mt-10 border-b border-line py-12 last:border-0 lg:scroll-mt-0">
+                <div className="mb-8 flex items-start gap-4">
+                  {region && <span aria-hidden="true" className="mt-1 size-12 shrink-0 rounded-full border-4 border-line" style={{ background: region.colour }} />}
                   <div>
                     <h2 id={`${s.id}-title`} className="display text-4xl">
                       {s.name}{' '}
@@ -111,9 +111,9 @@ export function Menu() {
                     <p className="mt-1.5 max-w-xl">{s.note}</p>
                   </div>
                 </div>
-                <ul className="xl:contents">
+                <ul className={`grid gap-x-7 gap-y-12 sm:grid-cols-2 ${s.dishes.length % 3 ? '' : 'xl:grid-cols-3'}`}>
                   {s.dishes.map((d) => (
-                    <MenuRow key={d.id} d={d} />
+                    <DishCard key={d.id} d={d} eager={d === DISHES[0]} />
                   ))}
                 </ul>
               </section>

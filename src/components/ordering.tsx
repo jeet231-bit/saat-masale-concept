@@ -85,28 +85,26 @@ export function OrderingProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** One ruled line of the menu card. */
-export function MenuRow({ d }: { d: Dish }) {
+/** A dish on the menu: a large picture, then what it is and what it costs. */
+export function DishCard({ d, eager }: { d: Dish; eager?: boolean }) {
   const { add } = useOrdering();
   return (
-    <li className="grid grid-cols-[5.5rem_1fr] gap-x-4 border-t border-steel-line py-5 sm:grid-cols-[7.5rem_1fr]">
-      <DishImage dish={d} sizes="(min-width: 40rem) 120px, 88px" className="w-full self-start" />
-      <div>
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-lg leading-tight font-bold">{d.name}</h3>
-          <span className="shrink-0 text-lg leading-tight font-bold tabular-nums">{rupees(d.price)}</span>
-        </div>
-        <p className="mt-1.5 leading-snug">{d.description}</p>
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <VegMark veg={d.veg} />
-            <Heat level={d.spice} />
-            {d.half !== undefined && <span className="text-sm text-kokum-soft">Half {rupees(d.half)}</span>}
-          </span>
-          <Button variant="dark" size="sm" onClick={() => add(d)} aria-label={`Add ${d.name}`} className="px-5">
-            Add
-          </Button>
-        </div>
+    <li className="flex flex-col">
+      <DishImage dish={d} eager={eager} sizes="(min-width: 80rem) 340px, (min-width: 48rem) 45vw, 92vw" className="aspect-[3/2] w-full object-cover sm:aspect-[4/3]" />
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <h3 className="display text-2xl">{d.name}</h3>
+        <span className="mt-0.5 shrink-0 text-lg font-bold tabular-nums">{rupees(d.price)}</span>
+      </div>
+      <p className="mt-2 leading-snug">{d.description}</p>
+      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <VegMark veg={d.veg} />
+          <Heat level={d.spice} />
+          {d.half !== undefined && <span className="text-sm text-kokum-soft">Half {rupees(d.half)}</span>}
+        </span>
+        <Button size="sm" onClick={() => add(d)} aria-label={`Add ${d.name}`} className="px-6">
+          Add
+        </Button>
       </div>
     </li>
   );

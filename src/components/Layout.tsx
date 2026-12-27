@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { BRAND, NAV, PAGES, type RoutePath } from '../data/site';
 import { count } from '../lib/order';
 import { useStore } from '../lib/store';
-import { Mark } from './bits';
+import { Mark, Motif } from './bits';
 import { useOrdering } from './ordering';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -30,7 +30,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only z-50 bg-white p-3 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Skip to content
       </a>
-      <p className="on-dark bg-kokum px-4 py-2 text-center text-sm leading-snug text-white">
+      <p className="on-dark bg-kokum-deep px-4 py-2 text-center text-sm leading-snug text-white">
         {BRAND.name} is a concept site designed and built by{' '}
         <a href={BRAND.makerUrl} className="link font-semibold text-turmeric">
           {BRAND.maker}
@@ -55,7 +55,7 @@ function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-kokum bg-steel" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+    <header className="on-dark sticky top-0 z-30 border-b border-turmeric/30 bg-night text-ivory" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       <div className="wrap flex h-16 items-center gap-2 sm:gap-3">
         <Link to="/" className="mr-auto flex items-center gap-2 sm:gap-2.5" aria-label={`${BRAND.name}, home`}>
           <Mark />
@@ -65,7 +65,7 @@ function Header() {
           <ul className="flex">
             {NAV.map((n) => (
               <li key={n.to}>
-                <NavLink to={n.to} className={({ isActive }) => `flex h-16 items-center border-b-4 px-4 font-medium hover:border-kokum ${isActive ? 'border-chilli' : 'border-transparent'}`}>
+                <NavLink to={n.to} className={({ isActive }) => `flex h-16 items-center border-b-4 px-4 font-medium hover:border-turmeric ${isActive ? 'border-turmeric' : 'border-transparent'}`}>
                   {n.label}
                 </NavLink>
               </li>
@@ -80,11 +80,11 @@ function Header() {
           {open ? <XIcon /> : <MenuIcon />}
         </Button>
       </div>
-      <nav id="mobile-nav" aria-label="Main, mobile" hidden={!open} className="border-t border-steel-line md:hidden">
+      <nav id="mobile-nav" aria-label="Main, mobile" hidden={!open} className="border-t border-turmeric/30 md:hidden">
         <ul className="wrap pb-3">
           {NAV.map((n) => (
-            <li key={n.to} className="border-b border-steel-line last:border-0">
-              <NavLink to={n.to} onClick={() => setOpen(false)} className="display block py-3.5 text-2xl aria-[current=page]:text-chilli">
+            <li key={n.to} className="border-b border-turmeric/20 last:border-0">
+              <NavLink to={n.to} onClick={() => setOpen(false)} className="display block py-3.5 text-2xl aria-[current=page]:text-turmeric">
                 {n.label}
               </NavLink>
             </li>
@@ -97,8 +97,9 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="on-dark bg-kokum-deep text-white">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="on-dark bg-night text-ivory">
+      <Motif className="wrap pt-12" />
+      <div className="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p lang="hi" className="display text-5xl text-turmeric">
             {BRAND.devanagari}
@@ -125,8 +126,12 @@ function Footer() {
           </p>
         </div>
       </div>
-      <p className="wrap border-t border-kokum-soft py-5 text-sm text-petal">
-        The restaurant, its people, address and prices are invented. Orders and bookings stay in your browser. Dish pictures are original illustrations.
+      <p className="wrap border-t border-turmeric/25 py-5 text-sm text-petal">
+        The restaurant, its people, address and prices are invented. Orders and bookings stay in your browser. The food photos are free stock pictures, not our kitchen’s:{' '}
+        <Link to="/about#photo-credits" className="link">
+          see who took them
+        </Link>
+        .
       </p>
     </footer>
   );

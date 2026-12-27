@@ -62,7 +62,7 @@ function Tracker({ order }: { order: OrderType }) {
 
   return (
     <>
-      <section className="bg-turmeric">
+      <section className="plaster on-dark text-ivory">
         <div className="wrap py-10 lg:py-14">
           <p className="text-lg">
             Order {order.id} for {order.name}
@@ -80,12 +80,12 @@ function Tracker({ order }: { order: OrderType }) {
           </p>
 
           <ol className="relative mt-10 grid grid-cols-4">
-            <li aria-hidden="true" className="absolute top-7 right-[12.5%] left-[12.5%] h-1.5 bg-white sm:top-9">
-              <m.span initial={false} animate={{ scaleX: stage / 3 }} transition={{ duration: 0.9 }} className="block h-full origin-left bg-kokum" />
+            <li aria-hidden="true" className="absolute top-7 right-[12.5%] left-[12.5%] h-1 bg-kokum-soft sm:top-9">
+              <m.span initial={false} animate={{ scaleX: stage / 3 }} transition={{ duration: 0.9 }} className="block h-full origin-left bg-turmeric" />
             </li>
             {stages.map((s, i) => (
               <li key={s} aria-current={i === stage ? 'step' : undefined} className="relative flex flex-col items-center gap-3 px-1 text-center">
-                <span className={`grid size-15 place-items-center rounded-full border-[3px] border-kokum transition-colors duration-700 sm:size-19 ${i < stage ? 'bg-kokum text-turmeric' : i === stage ? 'bg-chilli text-white' : 'bg-white text-kokum-soft'}`}>
+                <span className={`grid size-15 place-items-center rounded-full border-2 transition-colors duration-700 sm:size-19 ${i < stage ? 'border-turmeric bg-turmeric text-night' : i === stage ? 'border-chilli bg-chilli text-white' : 'border-kokum-soft bg-night text-petal'}`}>
                   <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className={`size-8 sm:size-10 ${i === stage && i < 3 ? 'simmer' : ''}`}>
                     {i === 2 && order.mode === 'pickup' ? PICKUP_ICON : ICONS[i]}
                   </svg>
@@ -104,7 +104,7 @@ function Tracker({ order }: { order: OrderType }) {
         <div>
           <h2 className="display text-3xl">{BRAND.conceptDone}</h2>
           <p className="mt-3 max-w-xl text-lg">Nobody is cooking, sadly. The tracker runs on a fast clock so you can see every stage in under a minute.</p>
-          <div className="on-dark mt-8 max-w-xl bg-kokum p-6 text-white">
+          <div className="on-dark mt-8 max-w-xl bg-night p-6 text-ivory">
             <h2 className="text-xl font-bold">Now see it from the kitchen</h2>
             <p className="mt-2">Open the kitchen screen in a second tab and move this order along yourself. This page follows.</p>
             <Button asChild variant="turmeric" className="mt-5">
@@ -118,9 +118,9 @@ function Tracker({ order }: { order: OrderType }) {
             Order something else
           </Link>
         </div>
-        <section aria-label="Receipt" className="self-start bg-steel-light p-5 sm:p-7">
+        <section aria-label="Receipt" className="self-start border border-line p-5 sm:p-7">
           <h2 className="display text-2xl">What you ordered</h2>
-          <ul className="my-4 divide-y divide-steel-line border-y border-steel-line">
+          <ul className="my-4 divide-y divide-line border-y border-line">
             {order.lines.map((l) => (
               <li key={l.key} className="flex justify-between gap-4 py-3">
                 <span>
@@ -137,7 +137,7 @@ function Tracker({ order }: { order: OrderType }) {
             ))}
           </ul>
           <Bill rows={billRows(order.lines, order.mode)} total={rupees(t.total)} />
-          <p className="mt-4 border-t border-steel-line pt-4 text-sm">
+          <p className="mt-4 border-t border-line pt-4 text-sm">
             {order.mode === 'delivery' ? `Delivery to ${[order.address, order.area].filter(Boolean).join(', ')}` : 'Pickup from the counter'}. {order.slot}.
           </p>
         </section>

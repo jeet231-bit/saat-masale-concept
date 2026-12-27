@@ -27,9 +27,9 @@ export function Heat({ level }: { level: Dish['spice'] }) {
       {level > 0 && (
         <span aria-hidden="true" className="inline-flex">
           {Array.from({ length: level }, (_, i) => (
-            <svg key={i} viewBox="0 0 16 16" className="-mr-0.5 size-4 fill-chilli">
+            <svg key={i} viewBox="0 0 16 16" className="-mr-0.5 size-4 fill-chilli in-[.on-dark]:fill-ember">
               <path d="M11 4.2C12.6 8.6 9.6 13.6 2 14.4c4-1.6 5.4-4.4 5.6-9.4.7-1.2 2.6-1.6 3.4-.8Z" />
-              <path d="M9.4 4c.2-1.3.9-2.2 2.2-2.8l.7 1c-1 .5-1.5 1.1-1.6 2Z" className="fill-leaf" />
+              <path d="M9.4 4c.2-1.3.9-2.2 2.2-2.8l.7 1c-1 .5-1.5 1.1-1.6 2Z" className="fill-leaf in-[.on-dark]:fill-ember" />
             </svg>
           ))}
         </span>
@@ -41,23 +41,46 @@ export function Heat({ level }: { level: Dish['spice'] }) {
 
 export function DishImage({ dish, sizes, className = '', eager = false }: { dish: Dish; sizes: string; className?: string; eager?: boolean }) {
   return (
-    <img
-      src={`/dishes/${dish.id}-280.webp`}
-      srcSet={`/dishes/${dish.id}-280.webp 280w, /dishes/${dish.id}-640.webp 640w`}
-      sizes={sizes}
-      width="640"
-      height="640"
-      alt={`Illustration of ${dish.name}, seen from above`}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      className={className}
-    />
+    <picture className="block">
+      <source type="image/avif" srcSet={`/dishes/${dish.id}-480.avif 480w, /dishes/${dish.id}-720.avif 720w, /dishes/${dish.id}-960.avif 960w`} sizes={sizes} />
+      <img src={`/dishes/${dish.id}.webp`} width="640" height="480" alt={dish.name} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className={className} />
+    </picture>
+  );
+}
+
+export function ArchPhoto({ name, alt, sizes, className = '', eager = false }: { name: string; alt: string; sizes: string; className?: string; eager?: boolean }) {
+  return (
+    <div className={`relative p-3 ${className}`}>
+      <picture>
+        <source type="image/avif" srcSet={`/photos/${name}-480.avif 480w, /photos/${name}-960.avif 960w`} sizes={sizes} />
+        <img src={`/photos/${name}.webp`} width="720" height="900" alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" className="arch w-full" />
+      </picture>
+      <svg viewBox="19 11 602 756" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" className="absolute inset-0 size-full text-turmeric">
+        <path d="M20 766V300c0-52 30-66 44-98 12-28 40-42 72-56 34-15 44-44 78-60 44-20 76-30 106-72 30 42 62 52 106 72 34 16 44 45 78 60 32 14 60 28 72 56 14 32 44 46 44 98v466Z" strokeOpacity=".6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </div>
+  );
+}
+
+/** The seven bowls of the tin, seen from above, on a thin rule. */
+export function Motif({ className = '' }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={`flex items-center gap-4 text-turmeric ${className}`}>
+      <span className="h-px flex-1 bg-current opacity-60" />
+      <svg viewBox="0 0 40 40" className="size-7 fill-current">
+        <circle cx="20" cy="20" r="4" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <circle key={i} cx={20 + 12 * Math.cos((i * Math.PI) / 3 + Math.PI / 6)} cy={20 + 12 * Math.sin((i * Math.PI) / 3 + Math.PI / 6)} r="4" />
+        ))}
+      </svg>
+      <span className="h-px flex-1 bg-current opacity-60" />
+    </div>
   );
 }
 
 export function Stepper({ value, onChange, min = 1, max = 20, label }: { value: number; onChange: (n: number) => void; min?: number; max?: number; label: string }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex min-h-12 shrink-0 items-center border-[1.5px] border-kokum bg-white">
+    <div role="group" aria-label={label} className="inline-flex min-h-12 shrink-0 items-center border-[1.5px] border-kokum bg-white text-kokum">
       <Button variant="ghost" size="icon" onClick={() => onChange(value - 1)} disabled={value <= min} aria-label={value === 1 && min === 0 ? `Remove, ${label}` : `One fewer, ${label}`}>
         <MinusIcon />
       </Button>

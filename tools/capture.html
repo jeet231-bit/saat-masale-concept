@@ -5,7 +5,7 @@
   import { createScene } from '/src/hero/scene.ts';
   import { REGIONS } from '/src/data/site.ts';
   const canvas = document.getElementById('c');
-  const scene = await createScene(canvas, REGIONS.map((r) => ({ surface: `/dishes/${r.heroDish}-surface.webp`, colour: r.colour })));
+  const scene = await createScene(canvas, REGIONS.map((r) => ({ surface: `/photos/${r.heroDish}-bowl.webp`, colour: r.colour })));
   window.shoot = async (t, size, type = 'image/webp') => {
     scene.seek(t);
     const bitmap = await createImageBitmap(canvas);
